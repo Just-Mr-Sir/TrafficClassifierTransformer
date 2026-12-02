@@ -126,14 +126,6 @@ scheduler = ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=2)
 def train(model, train_loader, criterion, optimizer, schedular = None, device = "cpu"):
     running_loss = 0
     for batch_index, (data, targets) in enumerate(tqdm(train_loader, colour='green')):
-        if batch_index == 400000:
-            torch.save({
-                "model": model.state_dict(),
-                "optimizer": optimizer.state_dict(),
-                "epoch": epoch,
-                "batch_idx": batch_index
-            }, "debug_checkpoint.pt")
-
         # Move data and targets to the device (GPU/CPU)
         data = data.to(device)
         # Forward pass: compute the model output
